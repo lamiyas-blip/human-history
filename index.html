@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Timeline of human history</title>
+<meta name="description" content="Human history as a timeline, map, stories and game.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Human History"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#151210" media="(prefers-color-scheme:dark)">
+<style>@font-face{font-family:"Familjen Grotesk";font-weight:400 700;font-display:swap;src:url(font-ext.woff2) format("woff2");unicode-range:U+100-2AF,U+1E00-1E9F}
+@font-face{font-family:"Familjen Grotesk";font-weight:400 700;font-display:swap;src:url(font.woff2) format("woff2");unicode-range:U+20-FF,U+2002-206F,U+20AC,U+2122,U+2212}</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151210);--ink:light-dark(#17120e,#f6efe6);--line:light-dark(#d9d3cb,#3b342e);--hot:light-dark(#d43517,#ff7a61);
+--c1:light-dark(#dd8f2d,#80460d);--i1:light-dark(#1f0f04,#ffecd6);--c2:light-dark(#f2cb5f,#665011);--i2:light-dark(#241a02,#fff3cf);
+--c3:light-dark(#1d49a6,#17367a);--c4:light-dark(#b03a21,#7f2a18);--c5:light-dark(#0c6455,#0a4a3f);--c6:light-dark(#6d1d4b,#511538);--c7:light-dark(#38322e,#2f2925);--c8:light-dark(#e9e6df,#3a3530);--i8:light-dark(#17120e,#f6efe6);--f:"Familjen Grotesk",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%;height:100%}
+/* App frame: the menu bar never moves, only #pane scrolls */
+body{margin:0;position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);background:var(--bg);color:var(--ink);font:16px/1.5 var(--f)}
+#pane{flex:1 1 0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+h1,h2,h3,h4,p,ol{margin:0;padding:0}h1,h2{font-weight:700;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}h1,.view>.wrap>h2{font-size:clamp(30px,6vw,48px)}ol{list-style:none}
+button,a,select,input{touch-action:manipulation;font-family:var(--f)}button{cursor:pointer;color:inherit}svg{fill:currentColor;display:block}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}.view{padding-top:20px;min-height:100%}.sub{margin-top:8px;max-width:60ch}
+.e1{background:var(--c1);color:var(--i1)}.e2{background:var(--c2);color:var(--i2)}.e3{background:var(--c3);color:#fff}.e4{background:var(--c4);color:#fff}.e5{background:var(--c5);color:#fff}.e6{background:var(--c6);color:#fff}.e7{background:var(--c7);color:#fff}.e8{background:var(--c8);color:var(--i8)}
+.btn{min-height:46px;padding:0 16px;border:1.5px solid;border-radius:8px;background:none;font:500 16px var(--f)}.btn.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label{display:grid;gap:4px;font-size:14px;font-weight:500;flex:1 1 140px;max-width:320px}
+select,input[type=number]{appearance:none;width:100%;min-height:46px;padding:0 36px 0 14px;border:1.5px solid;border-radius:8px;font:500 16px var(--f);color:inherit;background:linear-gradient(45deg,transparent 50%,currentColor 50%) no-repeat right 20px center/7px 7px,linear-gradient(-45deg,transparent 50%,currentColor 50%) no-repeat right 13px center/7px 7px,var(--bg)}
+input[type=number]{padding-right:10px;background:var(--bg);appearance:textfield}input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot)}
+.flash{background:color-mix(in srgb,var(--hot) 22%,transparent)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.tabs{flex:none;order:2;display:flex;justify-content:center;padding:0 4px env(safe-area-inset-bottom,0px);background:var(--bg);border-top:1px solid var(--line);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.tabs a{flex:1 1 0;max-width:130px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:500;line-height:1;opacity:.72;color:inherit;text-decoration:none}
+.tabs svg{width:25px;height:25px}.tabs a[aria-current]{color:var(--hot);opacity:1}
+@media(min-width:900px){.tabs{order:0;border:0;border-bottom:1px solid var(--line)}.tabs a{flex-direction:row;min-height:56px;font-size:16px;gap:8px;max-width:150px}.tabs a[aria-current]{box-shadow:inset 0 -3px var(--hot)}}
+</style>
+<nav class="tabs" id="tabs" aria-label="Sections"></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" fill="currentColor">
+<symbol id="s1" viewBox="0 0 120 120"><path d="M60 8C78 26 96 58 92 86c-2 18-16 30-32 30s-30-12-32-30C24 58 42 26 60 8z"/><path d="M60 8 50 44l12 16-16 22 14 34c-16 0-30-12-32-30C24 58 42 26 60 8z" fill="#fff" opacity=".28"/><path d="M78 36 66 52l14 14-10 18 14 14" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2.5"/></symbol>
+<symbol id="s2" viewBox="0 0 120 120"><path d="M8 40h46v15H40v65H22V55H8zM66 22h48v16H99v82H81V38H66z"/><path d="M32 55h8v65h-8zM91 38h8v82h-8z" fill="#fff" opacity=".28"/><path d="M84 62c8-8 12 4 6 8l-4 14M27 74l8 6-8 8 8 8" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.5"/></symbol>
+<symbol id="s3" viewBox="0 0 120 120"><circle cx="96" cy="28" r="12" opacity=".55"/><path d="M52 26 108 120H-4z"/><path d="M52 26 108 120H68z" fill="#000" opacity=".28"/><path d="M96 74 126 120H70z" opacity=".75"/><path d="M34 57h36M22 77h60M10 97h84" stroke="#000" stroke-opacity=".18" stroke-width="2"/></symbol>
+<symbol id="s4" viewBox="0 0 120 120"><path d="M60 22 112 50H8zM12 54h96v8H12zM10 108h100v6H10zM4 114h112v6H4zM18 65h12v43H18zM42 65h12v43H42zM66 65h12v43H66zM90 65h12v43H90z"/><path d="M26 65h4v43h-4zM50 65h4v43h-4zM74 65h4v43h-4zM98 65h4v43h-4z" fill="#000" opacity=".28"/></symbol>
+<symbol id="s5" viewBox="0 0 120 120"><path d="M58 4h4v16h-4zM60 16c6 10 18 15 30 16l-4 6H34l-4-6c12-1 24-6 30-16zM42 38h36v14H42zM26 58c12-1 16-3 18-8h32c2 5 6 7 18 8l-4 6H30zM38 64h44v16H38zM16 88c14-1 20-4 22-10h44c2 6 8 9 22 10l-4 6H20zM32 94h56v26H32z"/><path d="M52 100h16v20H52zM54 42h12v8H54zM54 68h12v9H54z" fill="#000" opacity=".35"/></symbol>
+<symbol id="s6" viewBox="0 0 120 120"><path d="M10 84h12l4 8h62l6-14h18c-2 18-10 28-20 32H30C20 106 12 96 10 84z"/><path d="M39 22h3v70h-3zM71 14h3v78h-3zM24 30c10 4 22 4 32 0 6 14 6 30 0 46-10-4-22-4-32 0 6-16 6-32 0-46zM58 20c10 4 20 4 30 0 7 16 7 36 0 54-10-4-20-4-30 0 6-18 6-38 0-54zM74 6l16 5-16 5z"/><path d="M46 32c4 0 7-1 10-2 6 14 6 30 0 46-3-1-6-2-10-2 4-14 4-28 0-42zM78 22c4 0 7-1 10-2 7 16 7 36 0 54-3-1-6-2-10-2 5-18 5-34 0-50z" fill="#000" opacity=".28"/><path d="M0 108q10-8 20 0t20 0 20 0 20 0 20 0 20 0v12H0z" opacity=".6"/></symbol>
+<symbol id="s7" viewBox="0 0 120 120"><path d="M30 26c-8-10 6-18 12-12 4-10 20-8 20 2 12-4 18 10 8 14-6 4-34 6-40-4z" opacity=".5"/><path d="M24 42h16l-3 22h31V54h-4v-6h16v6h-4v10h2V38h36v8h-4v52H14V64h13z"/><path d="M86 48h18v16H86zM14 84h96v14H14z" fill="#000" opacity=".35"/><circle cx="28" cy="104" r="12"/><circle cx="56" cy="104" r="12"/><circle cx="92" cy="102" r="15"/><path d="M28 104h64" stroke="#000" stroke-opacity=".5" stroke-width="4"/><path d="M4 98h12L4 116zM0 116h120v4H0z"/></symbol>
+<symbol id="s8" viewBox="0 0 120 120"><circle cx="98" cy="26" r="13" opacity=".3"/><path d="M58 4c14 14 18 32 18 48v36H40V52C40 36 44 18 58 4zM40 62 24 84v18l16-10zM76 62l16 22v18L76 92zM46 90h24l4 8H42z"/><path d="M58 4c14 14 18 32 18 48v36H64V52C64 34 62 18 58 4z" fill="#888" opacity=".4"/><circle cx="58" cy="42" r="8" fill="#e8331c"/><path d="M46 100h24c0 8-6 14-12 20-6-6-12-12-12-20z" fill="#e8331c"/></symbol>
+</svg>
+
+<style>
+.eras{display:none}.eras a{text-decoration:none;display:flex;flex-direction:column;min-height:300px;padding:16px 12px 0}.eras b{font-size:18px;line-height:1.15}.eras span{font-size:14px;line-height:1.2;margin-top:4px}.eras svg{width:100%;margin-top:auto}
+@media(min-width:900px){.eras{display:grid;margin-top:20px;grid-template-columns:repeat(8,minmax(0,1fr))}}
+.bar{display:flex;gap:10px;align-items:end;padding-block:12px}
+.era h2{position:sticky;top:0;z-index:1}
+.hdr{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:6px max(16px,calc((100% - 1240px)/2 + 4vw));border:0;font:inherit;letter-spacing:0;text-align:left}
+.hdr svg{flex:none;width:46px;height:46px}.hdr span{flex:1}.hdr b{display:block;font-size:20px;line-height:1.15}.hdr small{display:block;font-size:14px;font-weight:400;line-height:1.3;margin-top:2px}
+.hdr i,.ev i{flex:none;width:10px;height:10px;margin:0 4px 4px 0;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}[aria-expanded=true]>i{transform:rotate(225deg)!important;margin:6px 4px 0 0!important}
+.body{padding-block:16px 32px}.in{font-size:17px;max-width:58ch;margin-bottom:10px}.shut{margin-top:26px}
+.list{display:grid;gap:0 48px;align-items:start}@media(min-width:860px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.list li{border-bottom:1px solid var(--line);scroll-margin-top:130px}
+.ev{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:7px 0;border:0;background:none;text-align:left}
+.ev>span{flex:1}.ev small{display:block;font-size:14px;line-height:1.25}.ev b{display:block;font:500 17px/1.2 var(--f)}
+.ic{flex:none!important;display:grid;place-items:center;width:46px;height:46px;border-radius:10px}.ic svg{width:32px;height:32px}
+.k .ic{width:58px;height:58px}.k .ic svg{width:44px;height:44px}.k .ev b{font-size:20px;font-weight:700}.list li:not(.k) .ic{background:none;color:inherit}
+.more{padding:0 0 14px 58px;max-width:62ch}.k .more{padding-left:70px}.more small{font-size:14px;display:block;margin-top:4px}
+.link{min-height:40px;padding:0;border:0;background:none;font:500 15px var(--f);text-align:left;text-decoration:underline;text-underline-offset:4px}
+.quiz{margin-top:28px}.quiz>h3{font-size:clamp(24px,4vw,30px)}.qs{display:grid;gap:26px 40px;margin-top:16px}.qs h4{font-size:18px;line-height:1.25;margin-bottom:8px}
+.qs button{display:flex;justify-content:space-between;gap:12px;align-items:center;width:100%;min-height:46px;margin-top:8px;padding:9px 14px;border:1.5px solid;border-radius:8px;background:none;font:500 16px/1.25 var(--f);text-align:left}
+.qs button:disabled{opacity:.7;color:inherit}.qs button.y{opacity:1;background:#0b5a2c;color:#fff;border-color:#0b5a2c}.qs button.n{opacity:1;background:#a51a0b;color:#fff;border-color:#a51a0b}.qs small{font-size:14px;flex:none}.why{margin-top:8px}
+@media(min-width:860px){.qs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+footer{padding-block:28px 32px;font-size:15px}footer p{max-width:68ch}footer p+p{margin-top:8px}
+</style>
+<main id="pane"><section class="view" id="v-timeline"><div class="wrap"><h1>Timeline of human history</h1><p class="sub">3.3 million years, eight eras. Tap an era, then tap an event to read more.</p></div>
+<nav class="eras" id="eras" aria-label="Eras"></nav>
+<div class="bar wrap"><label for="show">Show<select id="show"></select></label><button class="btn" id="every">Open all</button></div>
+<div id="main"></div>
+<footer class="wrap"><p>Dates marked "c." are approximate, and early ones shift as new finds are made. Death tolls are mostly broad historians' estimates. Any list this size is a selection, and the larger pictures mark the turning points chosen here.</p><p>Pictures by the artists of <a href="https://game-icons.net" style="color:inherit">game-icons.net</a>, CC BY 3.0. Map outline from Natural Earth.</p></footer></section>
+
+<style>
+#v-map{background:var(--c3);color:#fff;--bg:var(--c3);--line:#ffffff55;}
+.pair{display:flex;gap:10px;margin-top:12px}.pair label{flex:1 1 0}
+.stage{position:relative;margin-top:10px;height:clamp(250px,44vw,560px)}#svg{width:100%;height:100%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#land{opacity:.26}.pt{cursor:pointer;outline:none}.pt .o{fill:#fff;stroke:#17120e}.pt text{fill:#17120e;font-weight:700;text-anchor:middle;dominant-baseline:central}.pt.on .o,.pt:focus-visible .o,#cur{fill:#ff5a3c}#cur{stroke:#fff}
+.zoom{position:absolute;left:max(16px,4vw);bottom:8px;display:grid;gap:8px}.zoom button{width:44px;height:44px;border:1.5px solid #17120e;border-radius:50%;background:#fff;color:#17120e;font-size:24px;line-height:1}
+.goto{position:absolute;right:max(16px,4vw);top:0;width:170px}
+.play{display:flex;gap:12px;align-items:center;margin-top:8px}.play .btn{flex:none;background:#fff;color:#17120e;border-color:#fff}#speed{background:none;color:#fff;padding:0 12px;min-width:52px}.play input{accent-color:#ff8a73}
+#now{display:flex;gap:14px;align-items:center;min-height:86px;margin-top:4px}#now .ic{width:64px;height:64px;background:#ffffff26}#now .ic svg{width:48px;height:48px}#now b{display:block;font-size:22px;line-height:1.1}
+#pick{padding-bottom:32px}#pick h3{font-size:22px;line-height:1.2;margin-bottom:6px}
+</style>
+<section class="view" id="v-map" hidden><div class="wrap"><h2>Where it happened</h2>
+<div class="pair"><label for="mapera">Era<select id="mapera"></select></label><label for="maptheme">Theme<select id="maptheme"></select></label></div></div>
+<div class="stage"><svg id="svg" role="group" aria-label="World map of events"><path id="land" transform="scale(.1)"/><g id="pts"></g></svg><div class="goto"><select id="mapgo" aria-label="Go to a region"></select></div><div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div></div>
+<div class="wrap"><div class="play"><button class="btn" id="play">Play</button><input type="range" id="time" min="0" max="1" value="1" aria-label="Move through time"><button class="btn" id="speed" aria-label="Playing speed">1×</button></div>
+<div id="now"></div><div id="pick" aria-live="polite"></div></div></section>
+
+<style>
+.covers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px;padding-bottom:28px}@media(min-width:860px){.covers{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+.covers button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:226px;padding:14px;border:0;border-radius:14px;text-align:left;font:15px/1.25 var(--f)}.covers b{font-size:20px;line-height:1.1}.covers svg{width:72%;max-width:150px;margin:auto auto 0}
+#story{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden}#story[open]{display:flex;flex-direction:column}
+.prog{display:flex;gap:4px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 0}.prog i{flex:1;height:4px;border-radius:2px;background:currentColor;opacity:.3}.prog i.y{opacity:1}
+.sh{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 0 16px;font-weight:500}.sh button{width:48px;height:48px;border:0;background:none;font-size:30px;line-height:1}
+.reel{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.card{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:8px 24px;overflow-y:auto}
+.card>div{width:100%;max-width:560px}.card svg{width:min(58vw,34vh);height:min(58vw,34vh);margin:0 auto 24px}.card .yr{font-size:18px;font-weight:500}.card h3{font-size:clamp(30px,8vw,46px);line-height:1.05;letter-spacing:-.02em;margin:4px 0 10px;text-wrap:balance}.card p{font-size:18px}
+.sn{display:flex;gap:12px;justify-content:center;padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px))}.sn .btn{flex:1;max-width:274px;min-height:52px}
+</style>
+<section class="view" id="v-stories" hidden><div class="wrap"><h2>Stories</h2><p class="sub">Pick one and swipe through it.</p><div class="covers" id="covers"></div></div></section>
+
+
+<style>
+.score{display:flex;gap:28px;margin:14px 0}.score b{display:block;font-size:38px;line-height:1;font-variant-numeric:tabular-nums}
+.duel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px}
+.duel button{display:flex;flex-direction:column;align-items:center;gap:10px;min-height:270px;padding:16px 10px;border:4px solid transparent;border-radius:16px;text-align:center;font:700 19px/1.15 var(--f);overflow-wrap:break-word}.duel svg{width:min(112px,80%);height:auto}.duel em{margin-top:auto;font-style:normal;font-size:16px;font-weight:500;min-height:2.4em}
+.duel .y{border-color:#20a35a}.duel .n{border-color:#e5341b}.duel button:disabled{opacity:1}
+#verdict{min-height:52px;margin-top:14px;font-size:18px;font-weight:500}.tot{margin-top:36px;padding-top:22px;padding-bottom:32px;border-top:1px solid var(--line)}.tot h3{font-size:24px}.tot .btn{margin-top:12px}
+</style>
+<section class="view" id="v-game" hidden><div class="wrap"><h2>Which came first?</h2><p class="sub">Tap the older event. The pairs get closer in time as your streak grows.</p>
+<div class="score"><p><b id="streak">0</b>Streak</p><p><b id="best">0</b>Best</p></div><div class="duel" id="duel"></div><p id="verdict" aria-live="polite"></p><button class="btn go" id="next" hidden>Next pair</button>
+<div class="tot"><h3 id="score"></h3><p id="note"></p><button class="btn" id="reset">Start the era quizzes again</button></div></div></section>
+
+<style>
+.yrrow{display:flex;gap:10px;align-items:end;margin-top:14px;max-width:560px}.yrrow label{flex:1 1 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.chips button{min-height:44px;padding:0 14px;border:1.5px solid;border-radius:22px;background:none;font:500 15px var(--f)}
+.regions{display:grid;gap:10px;margin-top:16px}@media(min-width:760px){.regions{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:1100px){.regions{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.reg{display:flex;gap:14px;padding:14px;border-radius:12px;align-items:flex-start}.reg>svg{flex:none;width:58px;height:58px}.reg h3{font-size:15px;font-weight:500}.reg b{display:block;font-size:20px;line-height:1.15}.reg p{font-size:15px;margin-top:2px}.reg .link{color:inherit}
+.life{margin-top:40px;padding-block:32px;background:var(--c5);color:#fff;--bg:var(--c5);--line:#ffffff44}.life h2{font-size:clamp(28px,5vw,40px)}#fact{font-size:20px;line-height:1.35;margin-top:16px;max-width:46ch}.life .list{margin:14px 0 16px}.life .ic{background:#ffffff22!important}.life .ev{min-height:58px;cursor:default}
+.day{background:#17120e;color:#fff;padding-block:clamp(28px,5vw,56px)}.day h2{font-size:clamp(28px,5vw,40px)}.day p{max-width:60ch;margin-top:10px}.day ol{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}@media(min-width:700px){.day ol{grid-template-columns:repeat(4,minmax(0,1fr))}}.day b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}.day li:last-child b{color:#ff7a61}
+</style>
+<section class="view" id="v-years" hidden><div class="wrap"><h2>Meanwhile, elsewhere</h2><p class="sub">Pick a year and see the closest event on each continent.</p>
+<div class="yrrow"><label for="yr">Year<input type="number" id="yr" inputmode="numeric" min="1" max="10000" value="1206"></label><label for="bce">BCE or CE<select id="bce"><option value="CE">CE</option><option value="BCE">BCE</option></select></label></div>
+<input type="range" id="yrs" min="0" max="1000" value="0" aria-label="Slide through the years" style="max-width:560px">
+<div class="chips" id="yrchips"></div><div class="regions" id="regions" aria-live="polite"></div></div>
+<div class="life"><div class="wrap"><h2>History in your lifetime</h2><p class="sub">Type a birth year. It stays on your device. 1990 is only an example.</p><div class="yrrow"><label for="birth" style="max-width:170px">Birth year<input type="number" id="birth" inputmode="numeric" min="1900" max="2026" value="1990"></label></div><p id="fact" aria-live="polite"></p><ol class="list" id="lived"></ol><button class="btn" id="lifeall">Show all</button></div></div>
+<section class="day"><div class="wrap"><h2>If our species had lived for one day</h2>
+<p>Squeeze the 300,000 years of Homo sapiens into 24 hours, and farming, cities and every empire fit into the last one.</p>
+<ol><li><b>00:00:00</b>Homo sapiens</li><li><b>23:04:41</b>Farming</li><li><b>23:34:26</b>Writing</li><li><b>23:52:34</b>Rome falls in the west</li><li><b>23:57:14</b>Printing press</li><li><b>23:58:56</b>Napoleon crowned</li><li><b>23:59:32</b>Penicillin</li><li><b>23:59:55</b>iPhone</li></ol></div></section></section></main>
+<dialog id="story" aria-label="Story"><div class="prog" id="prog"></div><div class="sh"><span id="sname"></span><button id="sclose" aria-label="Close story">×</button></div><div class="reel" id="reel" tabindex="-1"></div><div class="sn"><button class="btn" id="sprev">Back</button><button class="btn" id="snext">Next</button></div></dialog>
+
+<script src="land.js"></script><script src="icons.js"></script><script src="data.js"></script><script src="app.js"></script>
+<style>#install{flex:none;order:1;display:flex;align-items:center;gap:8px;padding:8px 4px 8px 16px;background:var(--ink);color:var(--bg);font-size:15px;line-height:1.3}#install p{flex:1}#install button{width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1}</style>
+<div id="install" hidden><p id="how"></p><button aria-label="Hide this tip">×</button></div>
+<script>
+{
+if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js');
+// Tip for people who opened the app in a browser and have not installed it yet
+const tip=document.getElementById('install'),ios=/iPhone|iPad/.test(navigator.userAgent),home=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+let hid=null;try{hid=localStorage.getItem('history-tip')}catch{}
+if(!home&&!hid&&/iPhone|iPad|Android/.test(navigator.userAgent)){document.getElementById('how').textContent=ios?'To install: tap Share, then "Add to Home Screen".':'To install: open the browser menu, then "Add to Home screen".';tip.hidden=false}
+tip.querySelector('button').onclick=()=>{tip.hidden=true;try{localStorage.setItem('history-tip','1')}catch{}};
+}
+</script>
+</body></html>
