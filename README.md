@@ -10,7 +10,10 @@ Open it at https://lamiyas-blip.github.io/human-history/
 - `app.js`: how everything works
 - `data.js`: events, places, quizzes and stories
 - `icons.js`, `land.js`: pictures and map outline
-- `sw.js`: offline copy. Change the version in `NAME` whenever any file changes, so phones pick up the update.
+- `sw.js`: offline copy. Run `node tools/release.mjs` after any change, so phones pick up the update.
+- `tools/`: checks and generators
+
+Continuing the work? Start with [HANDOFF.md](HANDOFF.md). Coding agents also read [AGENTS.md](AGENTS.md).
 
 ## Credits
 
